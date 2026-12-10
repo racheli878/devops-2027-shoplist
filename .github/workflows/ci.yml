@@ -3,6 +3,7 @@ name: ShopList CI
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -48,3 +49,7 @@ jobs:
           docker build -t "$IMAGE:$SHA" -t "$IMAGE:latest" app/${{ matrix.service }}
           docker push "$IMAGE:$SHA"
           docker push "$IMAGE:latest"
+          echo "IMAGE=$IMAGE" >> $GITHUB_ENV
+          echo "SHA=$SHA" >> $GITHUB_ENV
+      - name: Summary
+        run: echo "Pushed $IMAGE:$SHA" >> $GITHUB_STEP_SUMMARY
